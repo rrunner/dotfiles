@@ -8,6 +8,6 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.clipboard = "xclip"
-vim.g.py_root_markers = { { "pyproject.toml", "uv.lock" }, "requirements.txt", "Pipfile" }
+vim.g.py_root_markers = { { "pyproject.toml", "uv.lock" }, "requirements.txt", ".git" }
 ---@type ""|"script"
 vim.g.python_uv_script = "script"
