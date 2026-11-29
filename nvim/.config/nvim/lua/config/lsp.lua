@@ -149,7 +149,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end, { buf = bufnr, desc = "LSP function signature (insert mode)" })
 
     map("n", "K", function()
-      vim.lsp.buf.hover({ width = 80, height = 20 })
+      vim.lsp.buf.hover({ width = 80, height = 25 })
     end, { buf = bufnr, desc = "LSP hover window" })
 
     if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_typeDefinition) then
