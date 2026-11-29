@@ -84,13 +84,13 @@ python-version = "3.13"
 # root = ["./app"]
 # root = ["./src/project"]
 
-[tool.ty.rules]
-# division-by-zero = "ignore"
-
 [tool.ty.project-manager]
-project = "none"  # "uv" or "none" to use uv for project discovery
-script = "none"  # "uv" or "none" to enable/disable PEP723 scripts
+project = "uv"
+script = "uv"
 
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple"
+
+# [tool.ty.rules]
+# division-by-zero = "ignore"

@@ -1,27 +1,24 @@
--- uv/ty integration and PEP723 settings
+-- limit type checking to the current file for PEP723 scripts
 local ty_settings = (function()
   if vim.g.python_uv_ty_script == "script" then
-    return { useUv = "scripts", diagnosticMode = "openFilesOnly", script = "uv" }
+    return { diagnosticMode = "openFilesOnly" }
   end
-  return { useUv = "off", diagnosticMode = "workspace", script = "none" }
+  return { diagnosticMode = "workspace" }
 end)()
 
 return {
   cmd = { "ty", "server" },
   root_markers = vim.g.py_root_markers,
   filetypes = { "python" },
-  init_options = {
-    -- logFile = "~/ty.log",
-    -- logLevel = "debug",
-    experimental = {
-      useUv = ty_settings.useUv, -- uv/ty integration: "off" or "scripts" or "on"
-    },
-  },
+  -- init_options = {
+  -- logFile = "~/ty.log",
+  -- logLevel = "debug",
+  -- },
   settings = {
     ty = {
       disableLanguageServices = false,
-      diagnosticMode = ty_settings.diagnosticMode, -- use for PEP723 scripts to limit type checking to the current file
-      showSyntaxErrors = false, -- ruff displays syntax errors
+      diagnosticMode = ty_settings.diagnosticMode,
+      showSyntaxErrors = false,
       inlayHints = {
         variableTypes = true,
         callArgumentNames = true,
@@ -30,15 +27,15 @@ return {
         autoImport = true,
         completeFunctionParentheses = true,
       },
+      -- inline settings always take precedence over the settings in configuration files (incl. configurationFile)
       -- configurationFile = "./.config/ty.toml",
-      -- inline settings always take precedence over the settings from configuration files (incl. configurationFile)
       configuration = {
         -- rules = {
         --   ["unresolved-reference"] = "warn",
         -- },
         ["project-manager"] = {
           project = "uv",
-          script = ty_settings.script, -- "uv" or "none" to enable/disable PEP723 scripts
+          script = "uv",
         },
       },
     },
