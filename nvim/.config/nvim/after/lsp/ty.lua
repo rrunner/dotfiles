@@ -1,11 +1,3 @@
--- limit type checking to the current file for PEP723 scripts
-local ty_settings = (function()
-  if vim.g.python_uv_ty_script == "script" then
-    return { diagnosticMode = "openFilesOnly" }
-  end
-  return { diagnosticMode = "workspace" }
-end)()
-
 return {
   cmd = { "ty", "server" },
   root_markers = vim.g.py_root_markers,
@@ -17,7 +9,8 @@ return {
   settings = {
     ty = {
       disableLanguageServices = false,
-      diagnosticMode = ty_settings.diagnosticMode,
+      -- limit type checking to open files for PEP723 scripts
+      diagnosticMode = vim.g.python_uv_script == "script" and "openFilesOnly" or "workspace",
       showSyntaxErrors = false,
       inlayHints = {
         variableTypes = true,
