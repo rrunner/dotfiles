@@ -3,9 +3,36 @@ name = "example"
 version = "0.1.0"
 description = "..."
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
+# keep requires-python, tool.ruff.target-version, and tool.ty.environment.python-version in sync
+dependencies = []
+
+# build project as a package
+# [build-system]
+# requires = ["uv_build>=0.9,<0.10"]
+# build-backend = "uv_build"
+
+# PEP 735 dependency groups (installed via `uv sync --group dev`).
+[dependency-groups]
+dev = [
+  "debugpy",
+  "pytest",
+  "pytest-cov",
+  "ruff",
+  "ty",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+omit = [
+  "*/tests/*",
+  "*/__init__.py",
+]
 
 [tool.coverage.report]
+show_missing = true
+skip_covered = false
 exclude_also = [
   "class .*Protocol\\):",
   "@(abc\\.)?abstractmethod",
@@ -15,17 +42,16 @@ exclude_also = [
 
 [tool.pytest]
 # addopts
-# print: use -s (capture=no) to see print() output in tests
-# coverage (pytest-cov) options:
-#   "--cov-report=term-missing",
-#   "--cov=src",
+# print debugging: favour `uv run pytest -s` to see print() output in tests instead of using flag `-s` in addopts
+# useful coverage (pytest-cov) options:
+#   addopts = [..., "--cov=src", "--cov-report=term-missing", "--no-cov-on-fail"]
 addopts = ["--strict-markers", "-q", "-ra", "-v"]
 minversion = "9.0"
 pythonpath = ["."]
 testpaths = ["integration", "tests"]
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 line-length = 88
 indent-width = 4
 fix = false
@@ -70,27 +96,56 @@ future-annotations = true
 [tool.ruff.lint.extend-per-file-ignores]
 "tests/**/*.py" = ["S101", "ARG", "FBT", "PLR2004", "S311"]
 
-[tool.ruff.format]
-# TODO: use ruff LSP for python formatting (ruff format via ruff LSP currently don't cover all use cases)
-docstring-code-format = true
-quote-style = "double"
-indent-style = "space"
-skip-magic-trailing-comma = false
-line-ending = "auto"
+[tool.ruff.lint.pydocstyle]
+convention = "google"  # required when `select = ["ALL"]` so pydocstyle (`D`) rules know the convention
+
+[tool.ruff.lint.isort]
+known-first-party = []
+combine-as-imports = true
+
+# use ruff CLI for python formatting via conform.nvim
+# [tool.ruff.format]
+# docstring-code-format = true
+# quote-style = "double"
+# indent-style = "space"
+# skip-magic-trailing-comma = false
+# line-ending = "auto"
 
 [tool.ty.environment]
 python = "./.venv"
-python-version = "3.13"
-# root = ["./app"]
-# root = ["./src/project"]
+python-version = "3.14"
 
 [tool.ty.project-manager]
 project = "uv"
 script = "uv"
 
+[tool.ty.src]
+include = ["src", "tests"]  # limit type checking to source dirs
+respect-ignore-files = true
+
+[tool.ty.terminal]
+error-on-warning = true
+output-format = "full"
+
+# common ty rules: run `ty explain rule <name>` for details, severities: "error" | "warn" | "ignore"
+# [tool.ty.rules]
+# possibly-unresolved-reference = "warn"  # catch variables used before assignment
+# possibly-missing-import = "warn"  # `from m import x` that may fail at runtime
+# possibly-missing-attribute = "warn"  # attribute access that may fail at runtime
+# missing-override-decorator = "warn"  # require @override on overrides (PEP 698)
+# division-by-zero = "warn"  # literal `/ 0`
+# blanket-ignore-comment = "warn"  # require `# ty: ignore[rule]`
+#
+# --- promote to error once the codebase is clean ---
+# unused-ignore-comment = "error"
+# redundant-cast = "error"
+# possibly-unbound = "error"
+#
+# --- silence noisy rules ---
+# ambiguous-protocol-member = "ignore"
+# redundant-condition = "ignore"
+# pydantic-discarded-extra-argument = "ignore"
+
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple"
-
-# [tool.ty.rules]
-# division-by-zero = "ignore"
