@@ -9,8 +9,8 @@ return {
   settings = {
     ty = {
       disableLanguageServices = false,
-      -- limit type checking to open files for PEP723 scripts (to reduce CPU usage for scripts)
-      diagnosticMode = vim.g.python_uv_script == "script" and "openFilesOnly" or "workspace",
+      -- limit type checking to open files (to reduce CPU usage for PEP723 scripts)
+      diagnosticMode = vim.g.ty_diagnostic_mode,
       showSyntaxErrors = false,
       inlayHints = {
         variableTypes = true,
