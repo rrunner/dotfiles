@@ -162,6 +162,7 @@ vim.keymap.set("v", "<up>", "", { noremap = true, silent = true, desc = "Disable
 vim.keymap.set("v", "<down>", "", { noremap = true, silent = true, desc = "Disable arrow key <down>" })
 vim.keymap.set("v", "<right>", "", { noremap = true, silent = true, desc = "Disable arrow key <right>" })
 vim.keymap.set("v", "<left>", "", { noremap = true, silent = true, desc = "Disable arrow key <left>" })
+vim.keymap.set("i", "<c-;>", "", { noremap = true, silent = true, desc = "Disable <c-;> in insert mode" })
 
 vim.keymap.set("n", "n", "nzz", {
   noremap = true,
