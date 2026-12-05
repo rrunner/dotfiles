@@ -28,7 +28,7 @@ return {
       },
       diagnostics = {
         disable = { "missing-fields" },
-        globals = { "Config" },
+        globals = { "Config", "MiniJump" },
       },
       telemetry = {
         enable = false,

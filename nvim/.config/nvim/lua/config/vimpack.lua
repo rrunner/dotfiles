@@ -56,4 +56,5 @@ vim.pack.add({
   { src = "https://github.com/igorlfs/nvim-dap-view", version = vim.version.range("1.*") },
   { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
   { src = "https://github.com/danymat/neogen" },
+  { src = "https://github.com/nvim-mini/mini.jump" },
 })
