@@ -103,15 +103,21 @@ local opts = {
 
   keymap = {
     preset = "default",
-    ["<c-space>"] = { "show", "show_documentation", "hide_documentation" },
+    ["<c-space>"] = false,
     ["<c-y>"] = { "select_and_accept", "fallback" },
     ["<c-e>"] = { "fallback" },
     ["<c-k>"] = { "fallback" },
-    ["<c-c>"] = { "hide", "fallback" },
+    ["<c-c>"] = { "hide", "hide_signature", "fallback" },
     ["<c-s>"] = { "show_signature", "hide_signature", "fallback" },
     ["<c-u>"] = { "scroll_documentation_up", "fallback" },
     ["<c-d>"] = { "scroll_documentation_down", "fallback" },
     ["<c-b>"] = { "fallback" },
+    ["<c-;>"] = {
+      "show",
+      "show_documentation",
+      "hide_documentation",
+      "fallback",
+    },
   },
 
   completion = {
