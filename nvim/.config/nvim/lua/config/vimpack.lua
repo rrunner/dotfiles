@@ -11,7 +11,7 @@ vim.g.loaded_zipPlugin = 1
 vim.g.loaded_zip = 1
 vim.g.loaded_tutor_mode_plugin = 1
 vim.g.loaded_matchit = 1
-vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_netrwPlugin = 1 -- don't load explore etc.
 
 -- user plugins
 vim.pack.add({

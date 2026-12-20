@@ -159,7 +159,6 @@ local opts = {
   },
   explorer = {
     enabled = true,
-    replace_netrw = true,
   },
   -- scroll (animation)
   scroll = {
