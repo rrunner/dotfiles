@@ -402,20 +402,6 @@ end, {
   desc = "Delete buffer in normal mode (after switching to alternate buffer)",
 })
 
-vim.keymap.set("n", "<leader>bf", function()
-  if vim.wo.winfixbuf then
-    vim.wo.winfixbuf = false
-    vim.notify("Disabled winfixbuf for buffer")
-  else
-    vim.wo.winfixbuf = true
-    vim.notify("Enabled winfixbuf for buffer")
-  end
-end, {
-  noremap = true,
-  silent = true,
-  desc = "Fix buffer to window (toggle command)",
-})
-
 -- localleader mapping
 vim.keymap.set({ "n", "x" }, "<localleader>dd", function()
   local mode = vim.api.nvim_get_mode().mode

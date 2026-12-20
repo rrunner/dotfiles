@@ -320,9 +320,6 @@ nnoremap <leader><leader> <c-^>
 " delete buffer (after switching to alternate buffer)
 nnoremap <silent><leader>bd :lclose<bar>b#<bar>bd! #<cr>
 
-" fix buffer to window (toggle command)
-nnoremap <silent><leader>bf :setlocal winfixbuf!<cr>
-
 " replace << with = in insert mode
 inoremap << =
 
