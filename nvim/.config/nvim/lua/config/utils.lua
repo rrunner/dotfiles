@@ -71,21 +71,6 @@ M.unique_values = function(list1, list2)
   return vim.list.unique(list1)
 end
 
--- function to retrieve all buffer filetypes in the window
----@return table -- a table containing the buffer filetypes in the window
-M.all_buffer_filetypes_in_win = function()
-  local buffer_names = {}
-
-  -- iterate through all open windows
-  for _, winid in ipairs(vim.api.nvim_list_wins()) do
-    local bufnr = vim.api.nvim_win_get_buf(winid)
-    if vim.api.nvim_buf_is_loaded(bufnr) then
-      table.insert(buffer_names, vim.bo[bufnr].filetype)
-    end
-  end
-  return buffer_names
-end
-
 -- function to close Snacks explorer pickers
 ---@return nil
 M.close_explorer_picker = function()
@@ -141,20 +126,6 @@ M.get_filetype_icon = function(filetype)
   end
   local icon, hl_group, _ = mini_icons.get("filetype", filetype)
   return icon and "%#" .. hl_group .. "#" .. icon .. "%* " or ""
-end
-
--- function to identify if the current buffer is a Snacks scratch buffer
----@param buf integer  -- buffer number
----@return boolean -- true if the current buffer is a Snacks scratch buffer
-M.inside_scratch_buffer = function(buf)
-  local exists_snacks, snacks = pcall(require, "snacks")
-  if not exists_snacks then
-    return false
-  end
-  local file = vim.api.nvim_buf_get_name(buf)
-  return vim.iter(snacks.scratch.list()):find(function(s)
-    return s.file == file
-  end)
 end
 
 -- evaluate callback without snacks scroll
