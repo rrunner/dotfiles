@@ -3,7 +3,7 @@ local config = vim.api.nvim_create_augroup("Config", { clear = true })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.hl_op({ timeout = 700 })
+    vim.hl.hl_op({ higroup = "Visual", timeout = 700 })
   end,
   group = config,
   pattern = "*",
