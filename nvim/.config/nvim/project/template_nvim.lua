@@ -12,6 +12,9 @@
 -- set environment variables
 -- vim.env.VIRTUAL_ENV = "/path/to/virtual_environment/.venv"
 
+-- set global variables
+-- vim.g.ty_diagnostic_mode = "workspace"
+
 -- LSP configuration (use project specific names with inline configuration)
 -- vim.lsp.config("project-lspname", {
 --   ...
