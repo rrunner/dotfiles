@@ -3,6 +3,9 @@ local colors = require("nord.colors")
 require("nord").setup({
   borders = true,
   diff = { mode = "fg" },
+  on_highlights = function(highlights, _)
+    highlights.SnacksPickerSearch = { link = "Visual" }
+  end,
 })
 vim.cmd.colorscheme("nord")
 vim.api.nvim_set_hl(0, "WarningMsg", { bg = colors.default_bg, fg = colors.palette.aurora.yellow })
