@@ -84,28 +84,6 @@ vim.api.nvim_create_autocmd("CmdwinEnter", {
   desc = "Close command-line window (q:, q/ and q? etc.) with q",
 })
 
--- make autoread work as expected on Windows OS
-if Config.utils.IS_WIN then
-  vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "CursorHoldI", "FocusGained" }, {
-    command = [[if mode() != 'c' | checktime | endif]],
-    group = config,
-    pattern = "*",
-    desc = "Auto-reload files when modified externally",
-  })
-else
-  -- maybe this can replace the autocmd for win above
-  vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-    callback = function()
-      if vim.o.buftype ~= "nofile" then
-        vim.cmd("checktime")
-      end
-    end,
-    group = config,
-    pattern = "*",
-    desc = "Reload the file when it changed",
-  })
-end
-
 vim.api.nvim_create_autocmd({ "BufWinEnter", "BufFilePost", "WinEnter" }, {
   callback = function()
     -- set winbar for these file types (global winbar option must be set to the empty string)
