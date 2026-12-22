@@ -56,7 +56,12 @@ end
 
 local jump = function(cnt)
   Config.utils.run_wo_snacks_scroll(function()
-    vim.diagnostic.jump({ count = cnt, float = true })
+    vim.diagnostic.jump({
+      count = cnt,
+      on_jump = function(_, bufnr)
+        vim.diagnostic.open_float({ bufnr = bufnr })
+      end,
+    })
     vim.cmd([[normal! zz]])
   end)
 end
