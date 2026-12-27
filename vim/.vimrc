@@ -439,6 +439,7 @@ set undolevels=10000
 set timeout timeoutlen=1000 ttimeout ttimeoutlen=50
 set completeopt=menuone,noselect,fuzzy
 set breakindent
+set breakindentopt=list:-1
 set mouse=a
 set ttymouse=sgr
 set fillchars=foldopen:-,foldclose:+,fold:\ ,foldsep:\ ,diff:/,eob:\ ,

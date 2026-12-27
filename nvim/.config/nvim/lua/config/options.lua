@@ -80,6 +80,7 @@ vim.o.ttimeout = true
 vim.o.ttimeoutlen = 50
 vim.o.completeopt = "menuone,noselect,fuzzy"
 vim.o.breakindent = true
+vim.o.breakindentopt = "list:-1"
 vim.o.mouse = "a"
 vim.o.inccommand = "split"
 vim.o.cmdwinheight = 20 -- when inccommand = "split"
