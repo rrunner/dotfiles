@@ -42,7 +42,6 @@ vim.pack.add({
   },
   { src = "https://github.com/sschleemilch/slimline.nvim" },
   { src = "https://github.com/gbprod/substitute.nvim" },
-  { src = "https://github.com/chentoast/marks.nvim" },
   { src = "https://github.com/nvim-mini/mini.surround" },
   { src = "https://github.com/Wansmer/treesj" },
   { src = "https://github.com/mfussenegger/nvim-lint" },

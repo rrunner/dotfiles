@@ -345,3 +345,12 @@ vim.api.nvim_create_autocmd("VimEnter", {
   group = config,
   desc = "Change cwd to the passed directory argument at start",
 })
+
+vim.api.nvim_create_autocmd("MarkSet", {
+  callback = function()
+    vim.api.nvim__redraw({ statuscolumn = true, valid = true })
+  end,
+  group = config,
+  pattern = "*",
+  desc = "Redraw statuscolumn when a mark changes",
+})

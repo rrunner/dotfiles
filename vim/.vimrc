@@ -344,6 +344,9 @@ cnoremap <c-k> <c-\>estrpart(getcmdline(), 0, getcmdpos()-1)<cr>
 
 " search for first occurrence of the current word
 nnoremap [/ [<c-i>"
+
+" delete mark (character input)
+nnoremap <silent> dm <cmd>execute 'delmarks' nr2char(getchar())<cr>
 " }}}
 
 

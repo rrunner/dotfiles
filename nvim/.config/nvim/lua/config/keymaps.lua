@@ -402,6 +402,17 @@ end, {
   desc = "Delete buffer in normal mode (after switching to alternate buffer)",
 })
 
+vim.keymap.set("n", "dm", function()
+  local success, mark = pcall(vim.fn.getcharstr)
+  if success and mark ~= "\27" then
+    vim.cmd("delmarks " .. mark)
+  end
+end, {
+  noremap = true,
+  silent = true,
+  desc = "Delete mark (character input)",
+})
+
 -- localleader mapping
 vim.keymap.set({ "n", "x" }, "<localleader>dd", function()
   local mode = vim.api.nvim_get_mode().mode
