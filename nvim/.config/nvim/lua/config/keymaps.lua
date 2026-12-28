@@ -319,6 +319,26 @@ vim.keymap.set("n", "P", "zP", {
   desc = "Paste a block of text before cursor without trailing blanks",
 })
 
+vim.keymap.set("i", "<c-c>", function()
+  return vim.fn.pumvisible() == 1 and "<c-e>" or "<c-c>"
+end, {
+  noremap = true,
+  silent = false,
+  expr = true,
+  desc = "Close completion menu (otherwise return key itself)",
+})
+
+vim.keymap.set("n", "dm", function()
+  local success, mark = pcall(vim.fn.getcharstr)
+  if success and mark ~= "\27" then
+    vim.cmd("delmarks " .. mark)
+  end
+end, {
+  noremap = true,
+  silent = true,
+  desc = "Delete mark (character input)",
+})
+
 -- leader mappings
 vim.keymap.set("n", "<leader>y", [["+y]], {
   noremap = true,
@@ -402,37 +422,4 @@ end, {
   desc = "Delete buffer in normal mode (after switching to alternate buffer)",
 })
 
-vim.keymap.set("n", "dm", function()
-  local success, mark = pcall(vim.fn.getcharstr)
-  if success and mark ~= "\27" then
-    vim.cmd("delmarks " .. mark)
-  end
-end, {
-  noremap = true,
-  silent = true,
-  desc = "Delete mark (character input)",
-})
-
--- localleader mapping
-vim.keymap.set({ "n", "x" }, "<localleader>dd", function()
-  local mode = vim.api.nvim_get_mode().mode
-  if mode == "n" then
-    vim.cmd([[normal "_dd]])
-  elseif vim.tbl_contains({ "v", "V" }, mode) then
-    vim.cmd([[normal "_d]])
-  end
-end, {
-  noremap = true,
-  silent = true,
-  desc = "Delete line(s) without yanking",
-})
-
--- omnifunc completion related keymaps
-vim.keymap.set("i", "<c-c>", function()
-  return vim.fn.pumvisible() == 1 and "<c-e>" or "<c-c>"
-end, {
-  noremap = true,
-  silent = false,
-  expr = true,
-  desc = "Close completion menu (otherwise return key itself)",
-})
+-- localleader mappings
