@@ -339,6 +339,18 @@ end, {
   desc = "Delete mark (character input)",
 })
 
+vim.keymap.set("x", "M", function()
+  local region = vim.fn.getregionpos(vim.fn.getpos("v"), vim.fn.getpos("."), {
+    type = "v",
+    exclusive = false,
+    eol = false,
+    bounds = true,
+  })
+  local line1 = region[1][1][2]
+  local line2 = region[1][2][2]
+  vim.print({ line1, line2 })
+end)
+
 -- leader mappings
 vim.keymap.set("n", "<leader>y", [["+y]], {
   noremap = true,
