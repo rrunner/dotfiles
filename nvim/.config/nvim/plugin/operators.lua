@@ -22,7 +22,7 @@ require("mini.operators").setup({
 
   -- sort text
   sort = {
-    prefix = "gs",
+    prefix = "cs",
   },
 })
 
