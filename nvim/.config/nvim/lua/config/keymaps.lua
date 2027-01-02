@@ -339,7 +339,7 @@ end, {
   desc = "Delete mark (character input)",
 })
 
-vim.keymap.set("x", "M", function()
+vim.keymap.set("x", "L", function()
   local region = vim.fn.getregionpos(vim.fn.getpos("v"), vim.fn.getpos("."), {
     type = "v",
     exclusive = false,
