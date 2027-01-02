@@ -61,13 +61,13 @@
 [column]
   ui = auto
 [merge]
-  tool = nvimdiff ; git mergetool
+  tool = nvimdiff ; git mergetool (or `git mergetool --tool=nvimdiff`)
+  conflictstyle = diff3
 [mergetool]
   keepBackup = false
   prompt = false
-  conflictstyle = diff3
 [mergetool "nvimdiff"]
-  layout = "LOCAL,BASE,REMOTE / MERGED"
+  layout = "LOCAL,MERGED,REMOTE"
 [diff]
   tool = nvim_difftool ; git difftool -d
   colorMoved = default
