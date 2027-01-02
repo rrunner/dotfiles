@@ -93,25 +93,29 @@ require("resolve").setup({
   default_keymaps = false,
   on_conflict_detected = function(args)
     vim.diagnostic.enable(false, { bufnr = args.bufnr })
+    vim.keymap.set("n", "]c", "<Plug>(resolve-next)", { buf = args.bufnr, desc = "Next conflict" })
+    vim.keymap.set("n", "[c", "<Plug>(resolve-prev)", { buf = args.bufnr, desc = "Previous conflict" })
   end,
   on_conflicts_resolved = function(args)
     vim.diagnostic.enable(true, { bufnr = args.bufnr })
   end,
 })
 
--- use the commands to avoid adding keymaps:
--- :ResolveNext - Navigate to next conflict
--- :ResolvePrev - Navigate to previous conflict
+-- commands:
 -- :ResolveOurs - Choose ours version
 -- :ResolveTheirs - Choose theirs version
 -- :ResolveBoth - Choose both versions (ours then theirs)
 -- :ResolveBothReverse - Choose both versions (theirs then ours)
 -- :ResolveBase - Choose base/ancestor version (diff3 only)
--- :ResolveNone - Choose neither version
+-- :ResolveNone - Choose neither version (remove)
 -- :ResolveList - List all conflicts in quickfix
--- :ResolveDetect - Manually detect conflicts
+-- :ResolveDetect - Manually detect conflicts (highlight after undo/redo)
 -- :ResolveDiffOurs - Show diff of our changes from base (diff3 only)
 -- :ResolveDiffTheirs - Show diff of their changes from base (diff3 only)
 -- :ResolveDiffBoth - Show both diffs in floating window (diff3 only)
 -- :ResolveDiffOursTheirs - Show diff ours → theirs (works without diff3)
 -- :ResolveDiffTheirsOurs - Show diff theirs → ours (works without diff3)
+
+-- mapped commands
+-- :ResolveNext - Navigate to next conflict
+-- :ResolvePrev - Navigate to previous conflict
